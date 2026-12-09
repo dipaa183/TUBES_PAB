@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Penjualan — Ikiloh! Es Teler</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'action-blue': '#2F8FDB',
+        'action-blue-hover': '#1D6FB8',
+        'jackfruit-yellow': '#F5B82E',
+        'avocado-green': '#8BC34A',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+        'light-primary': '#1E3A7B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F4FD',
+        'light-on-primary-container': '#1E3A7B',
+        'light-surface': '#F7FAFC',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E8F4FD',
+        'light-surface-container-high': '#D0E4FF',
+        'light-on-surface': '#14213D',
+        'light-on-surface-variant': '#626F84',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'input': '14px',
+        'card': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'screen-pad': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] w-full bg-light-surface pb-10 flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Contextual Bar -->
+    <header class="bg-light-surface-container-low border-b border-light-outline-variant px-screen-pad py-gutter-md flex items-center gap-gutter-md sticky top-0 z-20">
+      <a href="../admin-profil/AdminProfil.html" aria-label="Kembali ke profil admin" class="min-h-touch-min min-w-[48px] rounded-full text-light-primary hover:bg-light-surface-container inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Laporan Penjualan</h1>
+    </header>
+
+    <main class="px-screen-pad flex flex-col gap-gutter-lg">
+
+      <!-- Date Range Selector Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1" role="tablist" aria-label="Rentang tanggal laporan">
+        <button type="button" role="tab" aria-selected="false" class="shrink-0 min-h-touch-min px-gutter-lg rounded-full bg-light-surface-container text-light-on-primary-container font-label text-label-md">
+          <span data-design-text-token="label-md">Hari Ini</span>
+        </button>
+        <button type="button" role="tab" aria-selected="true" class="shrink-0 min-h-touch-min px-gutter-lg rounded-full bg-action-blue text-light-on-surface font-label text-label-md shadow-sm">
+          <span data-design-text-token="label-md">7 Hari</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="shrink-0 min-h-touch-min px-gutter-lg rounded-full bg-light-surface-container text-light-on-primary-container font-label text-label-md">
+          <span data-design-text-token="label-md">30 Hari</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="shrink-0 min-h-touch-min px-gutter-lg rounded-full bg-light-surface-container text-light-on-primary-container font-label text-label-md inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-base">calendar_today</span>
+          <span data-design-text-token="label-md">Pilih Tanggal</span>
+        </button>
+      </div>
+
+      <!-- Summary Cards -->
+      <section aria-label="Ringkasan penjualan" class="grid grid-cols-2 gap-gutter-md">
+        <div class="col-span-2 bg-light-surface-container-low rounded-card p-gutter-lg shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Total Omzet</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">Rp2.140.000</span>
+          </div>
+          <span class="w-11 h-11 rounded-full bg-light-surface-container text-action-blue-hover inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl">account_balance_wallet</span>
+          </span>
+        </div>
+
+        <div class="bg-light-surface-container-low rounded-card p-gutter-lg shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Jumlah Pesanan</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">168</span>
+        </div>
+
+        <div class="bg-light-surface-container-low rounded-card p-gutter-lg shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Rata-rata Pesanan</span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tabular-nums">Rp12.738</span>
+        </div>
+      </section>
+
+      <!-- Daily Revenue Line Chart -->
+      <section aria-label="Grafik pendapatan harian" class="bg-light-surface-container-low rounded-card p-gutter-lg shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Pendapatan Harian</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-action-blue-hover">3–9 Des 2026</span>
+        </div>
+
+        <div class="w-full">
+          <svg viewBox="0 0 320 120" class="w-full h-32 overflow-visible" role="img" aria-label="Grafik garis pendapatan harian dalam biru">
+            <defs>
+              <linearGradient id="revArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2F8FDB" stop-opacity="0.25"></stop>
+                <stop offset="100%" stop-color="#2F8FDB" stop-opacity="0.02"></stop>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="12" y1="20" x2="308" y2="20" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"></line>
+            <line x1="12" y1="60" x2="308" y2="60" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"></line>
+            <line x1="12" y1="100" x2="308" y2="100" stroke="#E2E8F0" stroke-width="1"></line>
+
+            <!-- Area Fill -->
+            <polygon points="16,84 65,68 114,52 163,74 212,38 261,24 304,42 304,100 16,100" fill="url(#revArea)"></polygon>
+
+            <!-- Line -->
+            <polyline fill="none" stroke="#2F8FDB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="16,84 65,68 114,52 163,74 212,38 261,24 304,42"></polyline>
+
+            <!-- Points -->
+            <circle cx="16" cy="84" r="4" fill="#FFFFFF" stroke="#2F8FDB" stroke-width="2.5"></circle>
+            <circle cx="65" cy="68" r="4" fill="#FFFFFF" stroke="#2F8FDB" stroke-width="2.5"></circle>
+            <circle cx="114" cy="52" r="4" fill="#FFFFFF" stroke="#2F8FDB" stroke-width="2.5"></circle>
+            <circle cx="163" cy="74" r="4" fill="#FFFFFF" stroke="#2F8FDB" stroke-width="2.5"></circle>
+            <circle cx="212" cy="38" r="4" fill="#FFFFFF" stroke="#2F8FDB" stroke-width="2.5"></circle>
+            <circle cx="261" cy="24" r="4.5" fill="#1E3A7B" stroke="#FFFFFF" stroke-width="2"></circle>
+            <circle cx="304" cy="42" r="4" fill="#FFFFFF" stroke="#2F8FDB" stroke-width="2.5"></circle>
+          </svg>
+          <div class="grid grid-cols-7 text-center pt-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sen</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sel</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Rab</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Kam</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Jum</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Sab</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Min</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Terlaris Ranked List with Progress Bars -->
+      <section aria-label="Menu terlaris" class="bg-light-surface-container-low rounded-card p-gutter-lg shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Menu Terlaris</h2>
+
+        <ol class="flex flex-col gap-gutter-md">
+          <li class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">1. Es Teler Kuah Stroberi</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">64 terjual</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full w-full rounded-full bg-action-blue"></div>
+            </div>
+          </li>
+
+          <li class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">2. Es Teler Kuah Original</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">52 terjual</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full w-4/5 rounded-full bg-action-blue"></div>
+            </div>
+          </li>
+
+          <li class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">3. Jus Alpukat</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">31 terjual</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full w-1/2 rounded-full bg-action-blue/80"></div>
+            </div>
+          </li>
+
+          <li class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">4. Jus Naga</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">21 terjual</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full w-1/3 rounded-full bg-action-blue/60"></div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

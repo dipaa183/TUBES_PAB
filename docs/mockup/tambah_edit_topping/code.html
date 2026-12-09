@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah / Edit Topping — Ikiloh! Es Teler</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'action-blue': '#2F8FDB',
+        'action-blue-hover': '#1D6FB8',
+        'jackfruit-yellow': '#F5B82E',
+        'avocado-green': '#8BC34A',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+        'light-primary': '#1E3A7B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F4FD',
+        'light-on-primary-container': '#1E3A7B',
+        'light-surface': '#F7FAFC',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E8F4FD',
+        'light-surface-container-high': '#D0E4FF',
+        'light-on-surface': '#14213D',
+        'light-on-surface-variant': '#626F84',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'input': '14px',
+        'card': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'screen-pad': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] w-full bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Dimmed Backdrop + Bottom Sheet -->
+    <div class="fixed inset-0 bg-light-primary/50 z-40 flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="sheet-topping-title">
+      <div class="w-full bg-light-surface-container-low rounded-t-card p-gutter-xl shadow-2xl flex flex-col gap-gutter-lg">
+
+        <!-- Drag Handle & Header -->
+        <div class="flex flex-col items-center gap-gutter-md">
+          <span class="w-10 h-1 rounded-full bg-light-outline" aria-hidden="true"></span>
+          <div class="w-full flex items-center justify-between">
+            <h1 id="sheet-topping-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Tambah Topping</h1>
+            <a href="../admin-kelola-topping/AdminKelolaTopping.html" aria-label="Tutup" class="min-h-touch-min min-w-[48px] rounded-full text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl">close</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Form Fields -->
+        <form class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="topping-nama" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Nama Topping</label>
+            <input id="topping-nama" type="text" value="Es Krim Vanila" class="min-h-touch-min w-full px-4 py-gutter-md rounded-input bg-light-surface-container-low border border-light-outline text-light-on-surface font-body text-body-md focus:border-action-blue focus:ring-2 focus:ring-action-blue/20 focus:outline-none">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="topping-harga" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Harga</label>
+            <div class="relative flex items-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant absolute left-4 pointer-events-none">Rp</span>
+              <input id="topping-harga" type="number" inputmode="numeric" value="3000" class="min-h-touch-min w-full pl-11 pr-4 py-gutter-md rounded-input bg-light-surface-container-low border border-light-outline text-light-on-surface font-body text-body-md tabular-nums focus:border-action-blue focus:ring-2 focus:ring-action-blue/20 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm">
+            <a href="../admin-kelola-topping/AdminKelolaTopping.html" class="min-h-touch-min w-full px-gutter-xl py-gutter-md rounded-full bg-action-blue hover:bg-action-blue-hover text-light-on-surface font-label text-label-lg shadow-sm inline-flex items-center justify-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Simpan</span>
+            </a>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+
+</body></html>

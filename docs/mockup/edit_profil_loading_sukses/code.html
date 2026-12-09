@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profil (Loading &amp; Sukses) — Ikiloh! Es Teler</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'action-blue': '#2F8FDB',
+        'action-blue-hover': '#1D6FB8',
+        'jackfruit-yellow': '#F5B82E',
+        'avocado-green': '#8BC34A',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+        'light-primary': '#1E3A7B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F4FD',
+        'light-on-primary-container': '#1E3A7B',
+        'light-surface': '#F7FAFC',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E8F4FD',
+        'light-surface-container-high': '#D0E4FF',
+        'light-on-surface': '#14213D',
+        'light-on-surface-variant': '#626F84',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'input': '14px',
+        'card': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'screen-pad': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] w-full bg-light-surface pb-24 flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="bg-light-surface-container-low border-b border-light-outline-variant px-screen-pad py-gutter-md flex items-center gap-gutter-md sticky top-0 z-20">
+      <a href="../profil/Profil.html" aria-label="Kembali ke profil" class="min-h-touch-min min-w-[48px] rounded-full text-light-primary hover:bg-light-surface-container inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Edit Profil</h1>
+    </header>
+
+    <main class="px-screen-pad flex flex-col gap-gutter-lg">
+
+      <!-- Avatar & Ganti Foto -->
+      <section class="flex flex-col items-center gap-gutter-sm pt-gutter-xs">
+        <div class="w-24 h-24 rounded-full border-4 border-light-surface-container-low shadow-md overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmdGBqxTYOFUprgqrHxPeHTG_TfzTrf8Ihm7lEoNc9A4TxoyLJMxTvFIr5ZmfquGhNGTTzUEbIP4_4disSlipxuwioJiq5_Z-4RsGHKS5LkiCgJfDAkB1On_6TzDwCsNxdKKRdJYYaNMuEkJ_bbUpX5BoqoK06i2DqEY9pBc0fuNT_MuS1KB7Wgf19UQo6327-1C0eOIuk39pVyFI_wduEqYLy9yRQ1TYOai2qlLLb4TpxREHO" alt="Foto profil Rina Maharani" class="w-full h-full object-cover">
+        </div>
+        <button type="button" class="min-h-touch-min px-gutter-lg rounded-full bg-light-surface-container text-light-primary font-label text-label-md inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-md">Ganti Foto</span>
+        </button>
+      </section>
+
+      <!-- Edit Form Card (Loading State) -->
+      <section class="bg-light-surface-container-low rounded-card p-gutter-lg shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)]">
+        <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Nama Lengkap</span>
+            <input type="text" value="Rina Maharani" class="min-h-touch-min w-full px-screen-pad rounded-input bg-light-surface-container-low border border-light-outline text-body-lg text-light-on-surface focus:border-action-blue focus:ring-2 focus:ring-action-blue/20 outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">No. HP</span>
+            <input type="tel" value="081234567890" inputmode="numeric" class="min-h-touch-min w-full px-screen-pad rounded-input bg-light-surface-container-low border border-light-outline text-body-lg text-light-on-surface tabular-nums focus:border-action-blue focus:ring-2 focus:ring-action-blue/20 outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Email</span>
+            <input type="email" value="rina.maharani@gmail.com" disabled readonly class="min-h-touch-min w-full px-screen-pad rounded-input bg-light-outline-variant/40 border border-light-outline text-body-lg text-light-on-surface-variant cursor-not-allowed">
+          </label>
+
+          <div class="pt-gutter-sm">
+            <button data-component-id="button-primary-loading" data-component-type="button" data-component-variant="primary" type="submit" disabled class="min-h-touch-min w-full px-gutter-xl py-gutter-md rounded-full bg-action-blue/80 text-light-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm cursor-wait">
+              <svg class="animate-spin h-5 w-5 text-light-on-surface" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+              <span data-design-text-token="label-lg">Menyimpan...</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Success Snackbar -->
+    <div role="status" aria-live="polite" class="fixed bottom-gutter-lg inset-x-screen-pad z-30 rounded-card bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md shadow-lg flex items-center gap-gutter-md">
+      <span class="material-symbols-outlined text-xl text-avocado-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md">Profil berhasil diperbarui</span>
+    </div>
+
+  </div>
+
+
+</body></html>

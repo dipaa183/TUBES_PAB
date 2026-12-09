@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout (Bukti Terunggah) — Ikiloh! Es Teler</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'action-blue': '#2F8FDB',
+        'action-blue-hover': '#1D6FB8',
+        'jackfruit-yellow': '#F5B82E',
+        'avocado-green': '#8BC34A',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+        'light-primary': '#1E3A7B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F4FD',
+        'light-on-primary-container': '#1E3A7B',
+        'light-surface': '#F7FAFC',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E8F4FD',
+        'light-surface-container-high': '#D0E4FF',
+        'light-on-surface': '#14213D',
+        'light-on-surface-variant': '#626F84',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'input': '14px',
+        'card': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'screen-pad': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] w-full bg-light-surface pb-28 flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="bg-light-surface-container-low border-b border-light-outline-variant px-screen-pad py-gutter-md flex items-center gap-gutter-md sticky top-0 z-20">
+      <a href="../keranjang/Keranjang.html" aria-label="Kembali ke keranjang" class="min-h-touch-min min-w-[48px] rounded-full text-light-primary hover:bg-light-surface-container inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Checkout</h1>
+    </header>
+
+    <main class="px-screen-pad flex flex-col gap-gutter-lg">
+
+      <!-- Segmented Toggle: Makan di Tempat / Dibawa Pulang -->
+      <section aria-label="Tipe pesanan" class="bg-light-surface-container rounded-full p-1 grid grid-cols-2 gap-1">
+        <button type="button" class="min-h-touch-min rounded-full bg-action-blue text-light-on-surface font-label text-label-md shadow-sm">
+          <span data-design-text-token="label-md">Makan di Tempat</span>
+        </button>
+        <button type="button" class="min-h-touch-min rounded-full text-light-primary font-label text-label-md">
+          <span data-design-text-token="label-md">Dibawa Pulang</span>
+        </button>
+      </section>
+
+      <!-- Order Summary Card -->
+      <section class="bg-light-surface-container-low rounded-card p-gutter-lg shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Ringkasan Pesanan</h2>
+        <div class="flex flex-col gap-gutter-xs divide-y divide-light-outline-variant">
+          <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">1x Es Teler Kuah Stroberi</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">+ Es Krim Vanila</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">Rp13.000</span>
+          </div>
+          <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">1x Jus Alpukat</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">Rp10.000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pembayaran QRIS & Uploaded Image Preview -->
+      <section class="bg-light-surface-container-low rounded-card p-gutter-lg shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Pembayaran</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Scan QRIS lalu unggah bukti pembayaran</p>
+        </div>
+
+        <div class="w-40 h-40 mx-auto rounded-card bg-light-surface p-gutter-sm border border-light-outline-variant flex items-center justify-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzulYcZFA1NFeeqX2vNJ1YtgR4EI6Hm0YXZVlAR3JfrQ3O8843qzX74ZugiFa6RtD4ByzRISqKe-gITmwVzJ6zd3L8IALOnBQ6F-4EYscA45NBan6b2TeTOzQgBi9rQFAqEisRXHVFp90j_Bb2yOR9XhytX1_KbHSNljwbEhPFJBkUt70MbQjUsI1qlIrAtooy8r8DAX4own7iyOjj9KTC6IgIM_cvqNkc_nR3abMsOye3YY70" alt="Kode QRIS Ikiloh! Es Teler" class="w-full h-full object-contain rounded-input">
+        </div>
+
+        <!-- Uploaded Preview with Remove Button -->
+        <div class="relative rounded-card border border-avocado-green bg-light-surface-container p-gutter-md flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTpjbJotWAMnLpWF_ILUoye-zv-eulQta4yKzHrOmGzRu6DXqgslJGkJ6rRMfPLqphPBfv7kXylrrjUojzsexg0P9klWU9yuC4a_W1lC9pqKACL_FEBz8T4ARAfxdofGS3dDiaoPJScaPQ1BkCMYD15k32S7MWDaxGg99XTh6cOkOD53uxgOozwbPdtgZk403RyqeAzrMJUp5T1A9WwmGwL8DK4NkcEjJ_7CWp4Mi3eIbw5bPNfO1YQDvqckU" alt="Pratinjau bukti pembayaran QRIS" class="w-16 h-20 object-cover rounded-input border border-light-outline-variant shrink-0">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Bukti pembayaran terunggah</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">bukti-qris-ikiloh.jpg</span>
+          </div>
+          <button type="button" aria-label="Hapus bukti pembayaran" class="w-9 h-9 rounded-full bg-error text-on-error inline-flex items-center justify-center shadow-sm shrink-0">
+            <span class="material-symbols-outlined text-lg">close</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Notes Field -->
+      <section class="bg-light-surface-container-low rounded-card p-gutter-lg shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)]">
+        <label class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Catatan (opsional)</span>
+          <textarea rows="2" placeholder="Contoh: Tolong pisahkan es batunya ya" class="w-full p-gutter-md rounded-input bg-light-surface border border-light-outline text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-action-blue focus:ring-2 focus:ring-action-blue/20 outline-none resize-none"></textarea>
+        </label>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Bar -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-low border-t border-light-outline-variant px-screen-pad py-gutter-md flex items-center justify-between gap-gutter-md shadow-[0_-8px_24px_-4px_rgba(30,58,123,0.08)]">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Total Bayar</span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">Rp23.000</span>
+      </div>
+      <a href="../pesanan-berhasil/PesananBerhasil.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-touch-min flex-1 px-gutter-lg py-gutter-md rounded-full bg-action-blue hover:bg-action-blue-hover text-light-on-surface font-label text-label-lg inline-flex items-center justify-center shadow-md">
+        <span data-design-text-token="label-lg">Buat Pesanan</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+</body></html>

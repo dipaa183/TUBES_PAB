@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang — Ikiloh! Es Teler</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'action-blue': '#2F8FDB',
+        'action-blue-hover': '#1D6FB8',
+        'jackfruit-yellow': '#F5B82E',
+        'avocado-green': '#8BC34A',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+        'light-primary': '#1E3A7B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F4FD',
+        'light-on-primary-container': '#1E3A7B',
+        'light-surface': '#F7FAFC',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E8F4FD',
+        'light-surface-container-high': '#D0E4FF',
+        'light-on-surface': '#14213D',
+        'light-on-surface-variant': '#626F84',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'input': '14px',
+        'card': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'screen-pad': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] w-full bg-light-surface pb-10 flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Top Bar -->
+      <header class="bg-light-surface-container-low border-b border-light-outline-variant px-screen-pad py-gutter-md flex items-center gap-gutter-md sticky top-0 z-20">
+        <a href="../beranda/Beranda.html" aria-label="Kembali" class="min-h-touch-min min-w-[48px] rounded-full text-light-primary hover:bg-light-surface-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Keranjang</h1>
+      </header>
+
+      <!-- Swipe Hint -->
+      <div class="px-screen-pad flex items-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">swipe_left</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Geser ke kiri pada item untuk menghapus</span>
+      </div>
+
+      <!-- Cart Items List -->
+      <main class="px-screen-pad flex flex-col gap-gutter-md">
+        <!-- Item 1 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low rounded-card p-gutter-md shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex gap-gutter-md items-start">
+          <div class="w-20 h-20 shrink-0 rounded-input bg-light-surface-container p-gutter-xs flex items-center justify-center overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD03c_ZXWSqsSH0W6KCxwTFEj8iFfOlu1lC0adNbMovBb7qAJDVSdDNbpg1wOkbscIxFglyaqmyfes5TbaTJPlINFyDKlw6niLFX4mD-RNn8Am8ADv1S7Ldxcq6srP0YXdkEVqmR61In3Cf2mb2-DOvW6NnJWuqBzKr0UaXVB0yBWnNuTeA8FT8nwYINCFVuyiEORdSamKPm9pDAICFje5yrVRyDYQmTNx1t-6TtYszN1NpResuSsbxIZZC" alt="Es Teler Kuah Stroberi" class="w-full h-full object-contain">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-snug">Es Teler Kuah Stroberi</h2>
+              <button type="button" aria-label="Hapus Es Teler Kuah Stroberi" class="text-light-on-surface-variant hover:text-on-error-container p-1">
+                <span class="material-symbols-outlined text-lg">delete_outline</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-primary-container font-label text-label-sm">Es Krim Vanila</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">Rp13.000</span>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" aria-label="Kurangi jumlah" class="w-8 h-8 rounded-full bg-light-surface-container text-light-primary inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-base">remove</span>
+                </button>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums min-w-[20px] text-center">1</span>
+                <button type="button" aria-label="Tambah jumlah" class="w-8 h-8 rounded-full bg-action-blue text-light-on-surface inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-base">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low rounded-card p-gutter-md shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex gap-gutter-md items-start">
+          <div class="w-20 h-20 shrink-0 rounded-input bg-light-surface-container overflow-hidden flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDd8kKVe6nCbJlSa_pwJB1S8v9GR0m6HjOuOCL3f8EkS8PA8Rq4IJnuM5P9V4_hD8l1Ig-A6MHvpMoQEHaYIXi_84ORQGyzpQ--dYkJmQqIYg_yYBSRMWMlA_8Heh3rG1cLCEABKbIWYDYFVz1rxVSlUY_LOJEIhpMlvSZn51SKZ17nQQ8VhJfJw7HOqJoJyI5eN2EAWTKnaHQhYP-2WJXe9X09vNJrcReCfbbCSzQavPnRlA2sOjZkvHQ" alt="Jus Alpukat" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-snug">Jus Alpukat</h2>
+              <button type="button" aria-label="Hapus Jus Alpukat" class="text-light-on-surface-variant hover:text-on-error-container p-1">
+                <span class="material-symbols-outlined text-lg">delete_outline</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-primary-container font-label text-label-sm">Tanpa topping</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">Rp10.000</span>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" aria-label="Kurangi jumlah" class="w-8 h-8 rounded-full bg-light-surface-container text-light-primary inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-base">remove</span>
+                </button>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums min-w-[20px] text-center">1</span>
+                <button type="button" aria-label="Tambah jumlah" class="w-8 h-8 rounded-full bg-action-blue text-light-on-surface inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-base">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <!-- Summary Card & Checkout CTA -->
+    <section class="px-screen-pad flex flex-col gap-gutter-md" aria-label="Ringkasan keranjang">
+      <div class="bg-light-surface-container-low rounded-card p-gutter-lg shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Subtotal (2 item)</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">Rp23.000</span>
+        </div>
+        <div class="border-t border-light-outline-variant pt-gutter-sm flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Total</span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tabular-nums">Rp23.000</span>
+        </div>
+      </div>
+
+      <a href="../checkout/Checkout.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-touch-min w-full px-gutter-xl py-gutter-md rounded-full bg-action-blue hover:bg-action-blue-hover text-light-on-surface font-label text-label-lg inline-flex items-center justify-center shadow-md transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">Checkout</span>
+      </a>
+    </section>
+
+  </div>
+
+
+</body></html>

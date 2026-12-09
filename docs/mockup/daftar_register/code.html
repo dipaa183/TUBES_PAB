@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar — Ikiloh! Es Teler</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'action-blue': '#2F8FDB',
+        'action-blue-hover': '#1D6FB8',
+        'jackfruit-yellow': '#F5B82E',
+        'avocado-green': '#8BC34A',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+        'light-primary': '#1E3A7B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F4FD',
+        'light-on-primary-container': '#1E3A7B',
+        'light-surface': '#F7FAFC',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E8F4FD',
+        'light-surface-container-high': '#D0E4FF',
+        'light-on-surface': '#14213D',
+        'light-on-surface-variant': '#626F84',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'input': '14px',
+        'card': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'screen-pad': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main class="relative min-h-[884px] w-full bg-light-surface px-screen-pad py-gutter-xl flex flex-col justify-between gap-gutter-lg overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle Ice Sparkles & Water Droplets -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <svg class="absolute top-6 right-5 w-6 h-6 text-action-blue/25" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"></path>
+      </svg>
+      <svg class="absolute top-20 left-4 w-4 h-6 text-action-blue/20" viewBox="0 0 24 32" fill="currentColor">
+        <path d="M12 2C12 2 22 14 22 21C22 26.5 17.5 31 12 31C6.5 31 2 26.5 2 21C2 14 12 2 12 2Z"></path>
+      </svg>
+      <svg class="absolute bottom-24 right-4 w-4 h-4 text-avocado-green/45" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"></path>
+      </svg>
+    </div>
+
+    <!-- Top Brand Header -->
+    <header class="relative z-10 flex items-center gap-gutter-md pt-gutter-xs">
+      <div class="w-16 h-16 shrink-0 rounded-full bg-light-surface-container shadow-sm p-gutter-xs flex items-center justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHA6u5h81ShSGwK8BP8JDZ8PwIQH1ktBUJJE7yhew5JtHZY9WX1pcBN5EBONLdgYABCojTSBaTugoKLS4Sh4I3lHETXIrScYtfuNNDRi18e82_g3SNywXfsp_ibsfiTiCIGONW5prW-YYb36yRsOHsTQ__HXdqc7J9A1WyQcBLKoCbHgxcf-okpgceacNm6ALRFYvXl2GN-wncKRaeVh-rV1WApE5c5nRYEJdci79Q7l-pFDYPsMr9f4M" alt="Logo Ikiloh! Es Teler" class="w-full h-full object-contain rounded-full">
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Buat Akun Baru</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">Daftar untuk mulai memesan es teler &amp; jus segar</p>
+      </div>
+    </header>
+
+    <!-- Register Form Card -->
+    <section class="relative z-10 w-full">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-low rounded-card p-gutter-lg shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col gap-gutter-md">
+        <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+
+          <!-- Nama Lengkap -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Nama Lengkap</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-screen-pad text-light-on-surface-variant text-xl pointer-events-none">person</span>
+              <input type="text" value="Budi Santoso" placeholder="Masukkan nama lengkap" autocomplete="name" class="min-h-touch-min w-full pl-12 pr-screen-pad rounded-input bg-light-surface-container-low border border-light-outline text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-action-blue focus:ring-2 focus:ring-action-blue/20 outline-none transition-colors duration-state-change ease-state-change">
+            </div>
+          </label>
+
+          <!-- Email -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Email</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-screen-pad text-light-on-surface-variant text-xl pointer-events-none">mail</span>
+              <input type="email" value="budi.santoso@gmail.com" placeholder="nama@email.com" inputmode="email" autocomplete="email" class="min-h-touch-min w-full pl-12 pr-screen-pad rounded-input bg-light-surface-container-low border border-light-outline text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-action-blue focus:ring-2 focus:ring-action-blue/20 outline-none transition-colors duration-state-change ease-state-change">
+            </div>
+          </label>
+
+          <!-- No. HP -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">No. HP</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-screen-pad text-light-on-surface-variant text-xl pointer-events-none">call</span>
+              <input type="tel" value="081234567890" placeholder="08xxxxxxxxxx" inputmode="numeric" autocomplete="tel" class="min-h-touch-min w-full pl-12 pr-screen-pad rounded-input bg-light-surface-container-low border border-light-outline text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-action-blue focus:ring-2 focus:ring-action-blue/20 outline-none transition-colors duration-state-change ease-state-change">
+            </div>
+          </label>
+
+          <!-- Password with Validation Error Example -->
+          <div data-component-id="input-field-error" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+            <label for="reg-password" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Password</label>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-screen-pad text-on-error-container text-xl pointer-events-none">lock</span>
+              <input id="reg-password" type="password" value="1234" aria-invalid="true" aria-describedby="reg-password-error" class="min-h-touch-min w-full pl-12 pr-12 rounded-input bg-error-container/40 border border-error text-body-lg text-light-on-surface focus:border-error focus:ring-2 focus:ring-error/20 outline-none transition-colors duration-state-change ease-state-change">
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Tampilkan password" onclick="const p=document.getElementById(&#39;reg-password&#39;);const i=this.querySelector(&#39;span&#39;);if(p.type===&#39;password&#39;){p.type=&#39;text&#39;;i.textContent=&#39;visibility_off&#39;;this.setAttribute(&#39;aria-label&#39;,&#39;Sembunyikan password&#39;);}else{p.type=&#39;password&#39;;i.textContent=&#39;visibility&#39;;this.setAttribute(&#39;aria-label&#39;,&#39;Tampilkan password&#39;);}" class="min-h-touch-min min-w-[48px] absolute right-0 rounded-full text-light-on-surface-variant hover:text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">visibility</span>
+              </button>
+            </div>
+            <span id="reg-password-error" role="alert" data-design-text-token="label-sm" class="font-label text-label-sm text-on-error-container flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">error</span>
+              Password minimal 6 karakter
+            </span>
+          </div>
+
+          <!-- Konfirmasi Password with Validation Error Example -->
+          <div data-component-id="input-field-error" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+            <label for="reg-confirm-password" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Konfirmasi Password</label>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-screen-pad text-on-error-container text-xl pointer-events-none">lock_reset</span>
+              <input id="reg-confirm-password" type="password" value="123" aria-invalid="true" aria-describedby="reg-confirm-error" class="min-h-touch-min w-full pl-12 pr-12 rounded-input bg-error-container/40 border border-error text-body-lg text-light-on-surface focus:border-error focus:ring-2 focus:ring-error/20 outline-none transition-colors duration-state-change ease-state-change">
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Tampilkan konfirmasi password" onclick="const p=document.getElementById(&#39;reg-confirm-password&#39;);const i=this.querySelector(&#39;span&#39;);if(p.type===&#39;password&#39;){p.type=&#39;text&#39;;i.textContent=&#39;visibility_off&#39;;this.setAttribute(&#39;aria-label&#39;,&#39;Sembunyikan konfirmasi password&#39;);}else{p.type=&#39;password&#39;;i.textContent=&#39;visibility&#39;;this.setAttribute(&#39;aria-label&#39;,&#39;Tampilkan konfirmasi password&#39;);}" class="min-h-touch-min min-w-[48px] absolute right-0 rounded-full text-light-on-surface-variant hover:text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">visibility</span>
+              </button>
+            </div>
+            <span id="reg-confirm-error" role="alert" data-design-text-token="label-sm" class="font-label text-label-sm text-on-error-container flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">error</span>
+              Konfirmasi password tidak cocok
+            </span>
+          </div>
+
+          <!-- Primary Pill Button -->
+          <div class="pt-gutter-sm">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="min-h-touch-min w-full px-gutter-xl py-gutter-md rounded-full bg-action-blue hover:bg-action-blue-hover active:scale-95 text-light-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm shadow-md transition-transform duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Daftar</span>
+            </button>
+          </div>
+
+        </form>
+      </article>
+    </section>
+
+    <!-- Bottom Login Link -->
+    <footer class="relative z-10 text-center pb-gutter-sm">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        Sudah punya akun?
+        <a href="../login/Login.html" class="font-label text-label-md text-action-blue-hover underline decoration-action-blue/50 underline-offset-4 hover:text-light-primary">Masuk</a>
+      </p>
+    </footer>
+
+  </main>
+
+
+</body></html>

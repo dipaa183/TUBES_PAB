@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Menu — Ikiloh! Es Teler</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'action-blue': '#2F8FDB',
+        'action-blue-hover': '#1D6FB8',
+        'jackfruit-yellow': '#F5B82E',
+        'avocado-green': '#8BC34A',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+        'light-primary': '#1E3A7B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F4FD',
+        'light-on-primary-container': '#1E3A7B',
+        'light-surface': '#F7FAFC',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#E8F4FD',
+        'light-surface-container-high': '#D0E4FF',
+        'light-on-surface': '#14213D',
+        'light-on-surface-variant': '#626F84',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'input': '14px',
+        'card': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'screen-pad': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] w-full bg-light-surface pb-24 flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Search Bar -->
+    <header class="px-screen-pad pt-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Daftar Menu</h1>
+        <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-primary-container font-label text-label-sm">5 Menu</span>
+      </div>
+
+      <div class="relative flex items-center">
+        <span aria-hidden="true" class="material-symbols-outlined absolute left-screen-pad text-light-on-surface-variant text-xl pointer-events-none">search</span>
+        <input id="menu-search" type="text" value="Es Teler" placeholder="Cari es teler, jus..." aria-label="Cari menu" class="min-h-touch-min w-full pl-12 pr-12 rounded-full bg-light-surface-container-low border border-light-outline text-body-md text-light-on-surface placeholder:text-light-on-surface-variant shadow-sm focus:border-action-blue focus:ring-2 focus:ring-action-blue/20 outline-none transition-colors duration-state-change ease-state-change">
+        <button type="button" aria-label="Hapus pencarian" onclick="document.getElementById(&#39;menu-search&#39;).value=&#39;&#39;;" class="min-h-touch-min min-w-[48px] absolute right-0 rounded-full text-light-on-surface-variant hover:text-light-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Category Chips -->
+    <section class="px-screen-pad flex items-center gap-gutter-sm" aria-label="Filter kategori">
+      <button type="button" class="min-h-touch-min px-gutter-lg rounded-full bg-action-blue text-light-on-surface font-label text-label-md shadow-sm">
+        <span data-design-text-token="label-md">Semua</span>
+      </button>
+      <button type="button" class="min-h-touch-min px-gutter-lg rounded-full bg-light-surface-container text-light-on-primary-container font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-md">Es Teler</span>
+      </button>
+      <button type="button" class="min-h-touch-min px-gutter-lg rounded-full bg-light-surface-container text-light-on-primary-container font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-md">Jus</span>
+      </button>
+    </section>
+
+    <!-- 2-Column Grid of Menu Cards -->
+    <main class="px-screen-pad grid grid-cols-2 gap-gutter-md items-stretch">
+
+      <!-- 1. Es Teler Kuah Original -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low rounded-card p-gutter-md shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col justify-between gap-gutter-sm">
+        <a href="../detail-menu/DetailMenu.html" class="flex flex-col gap-gutter-sm">
+          <div class="w-full h-32 rounded-input bg-light-surface-container p-gutter-xs flex items-center justify-center overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCI79FRhAH6K990QwPj_gtxIIl5o6Xcw5fErG7TYKEiXHPbp5WCzLrEN6koCtne17ZwRFctulbug01T5p0AudiJOrfm7tubdBS3z2zgtt0rh-8uEkCdxAlgeO_LcjZrqCThwGLvkncxp55n3m8hZrXv0kRA3vsOsWtq26SIsX50gPFILw-JeXbmld0oHVMTXCM0LLoXdYbaYsZ4LT9dJixR0Fd9xajuGsDBf4KCNdbi_vF1UdonBCuZjhs2" alt="Es Teler Kuah Original" class="w-full h-full object-contain">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-snug">Es Teler Kuah Original</h2>
+            <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Alpukat, nangka, kelapa &amp; kuah santan</p>
+          </div>
+        </a>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">Rp10.000</span>
+          <button type="button" aria-label="Tambah Es Teler Kuah Original" class="w-9 h-9 rounded-full bg-action-blue hover:bg-action-blue-hover text-light-on-surface inline-flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-lg">add</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 2. Es Teler Kuah Stroberi -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low rounded-card p-gutter-md shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col justify-between gap-gutter-sm">
+        <a href="../detail-menu/DetailMenu.html" class="flex flex-col gap-gutter-sm">
+          <div class="w-full h-32 rounded-input bg-light-surface-container p-gutter-xs flex items-center justify-center overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD03c_ZXWSqsSH0W6KCxwTFEj8iFfOlu1lC0adNbMovBb7qAJDVSdDNbpg1wOkbscIxFglyaqmyfes5TbaTJPlINFyDKlw6niLFX4mD-RNn8Am8ADv1S7Ldxcq6srP0YXdkEVqmR61In3Cf2mb2-DOvW6NnJWuqBzKr0UaXVB0yBWnNuTeA8FT8nwYINCFVuyiEORdSamKPm9pDAICFje5yrVRyDYQmTNx1t-6TtYszN1NpResuSsbxIZZC" alt="Es Teler Kuah Stroberi" class="w-full h-full object-contain">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-snug">Es Teler Kuah Stroberi</h2>
+            <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Kuah stroberi creamy dengan buah segar</p>
+          </div>
+        </a>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">Rp10.000</span>
+          <button type="button" aria-label="Tambah Es Teler Kuah Stroberi" class="w-9 h-9 rounded-full bg-action-blue hover:bg-action-blue-hover text-light-on-surface inline-flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-lg">add</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 3. Jus Alpukat -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low rounded-card p-gutter-md shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col justify-between gap-gutter-sm">
+        <a href="../detail-menu/DetailMenu.html" class="flex flex-col gap-gutter-sm">
+          <div class="w-full h-32 rounded-input bg-light-surface-container overflow-hidden flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDd8kKVe6nCbJlSa_pwJB1S8v9GR0m6HjOuOCL3f8EkS8PA8Rq4IJnuM5P9V4_hD8l1Ig-A6MHvpMoQEHaYIXi_84ORQGyzpQ--dYkJmQqIYg_yYBSRMWMlA_8Heh3rG1cLCEABKbIWYDYFVz1rxVSlUY_LOJEIhpMlvSZn51SKZ17nQQ8VhJfJw7HOqJoJyI5eN2EAWTKnaHQhYP-2WJXe9X09vNJrcReCfbbCSzQavPnRlA2sOjZkvHQ" alt="Jus Alpukat" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-snug">Jus Alpukat</h2>
+            <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Alpukat mentega lembut dengan saus coklat</p>
+          </div>
+        </a>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">Rp10.000</span>
+          <button type="button" aria-label="Tambah Jus Alpukat" class="w-9 h-9 rounded-full bg-action-blue hover:bg-action-blue-hover text-light-on-surface inline-flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-lg">add</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 4. Jus Naga -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low rounded-card p-gutter-md shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col justify-between gap-gutter-sm">
+        <a href="../detail-menu/DetailMenu.html" class="flex flex-col gap-gutter-sm">
+          <div class="w-full h-32 rounded-input bg-light-surface-container p-gutter-xs flex items-center justify-center overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkcC7ezLcL0V6uUYUaQeGqSJaeL50KYEOuHmGPX4UXlWhKpN7yB3qTgAqOwW1kUrgIhT7fVphwlkC8Nz6vQPboo5rMyXSEdrIK4-Kl2Ca31O3yWT3eGCSW8IVcJ4reVHClA7GtltxzZr1sNKFdlM5icQvUwA7bbg60o942pLlG-2hL8BRZQkN5RUNXzRlliOFNnAzZ4D6h9Pb5K_f4XfTn5Gcbzx9_8KG70SHGJTshJ9p2UmpM5XBMN89m" alt="Jus Naga" class="w-full h-full object-contain">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-snug">Jus Naga</h2>
+            <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Buah naga merah segar dengan susu kental</p>
+          </div>
+        </a>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">Rp10.000</span>
+          <button type="button" aria-label="Tambah Jus Naga" class="w-9 h-9 rounded-full bg-action-blue hover:bg-action-blue-hover text-light-on-surface inline-flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-lg">add</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 5. Jus Mangga (Habis Badge Variant) -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low rounded-card p-gutter-md shadow-[0_8px_24px_-4px_rgba(30,58,123,0.08)] flex flex-col justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="relative w-full h-32 rounded-input bg-light-surface-container p-gutter-xs flex items-center justify-center overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFAjRPLWCqpKC93AodrTun1xtfhGcx5_2rsTYloZ0wmB5dlABFtAUiZ4lYBDssHNOY8xj9U9xehPRdVaDRsCHCcQwB6IffBZtqHrBU01uSct24cS09j6lYUEyEEB60n6qn1TcOLH4oE0b0iMgY3fY-rJO6Lxi41McXhvCqhyi0ZE6TVXoXAvOEDJYnHzN-JgbqjK9qC5BKsXXL2IaQOrmuXU4Nol1B-4iQPBO4py-jfA63XVtdOiio-pXu" alt="Jus Mangga" class="w-full h-full object-contain grayscale opacity-60">
+            <span data-design-text-token="label-sm" class="absolute top-2 left-2 px-gutter-sm py-0.5 rounded-full bg-error text-on-error font-label text-label-sm shadow-sm">Habis</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-snug">Jus Mangga</h2>
+            <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Mangga harum manis dingin dan kental</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">Rp10.000</span>
+          <button type="button" disabled aria-label="Jus Mangga habis" class="w-9 h-9 rounded-full bg-light-outline-variant text-light-on-surface-variant inline-flex items-center justify-center cursor-not-allowed">
+            <span class="material-symbols-outlined text-lg">add</span>
+          </button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Customer Bottom Navigation (4 Tabs) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-low border-t border-light-outline-variant px-screen-pad py-gutter-sm grid grid-cols-4 items-center">
+      <a href="../beranda/Beranda.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">home</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+      </a>
+      <a href="../daftar-menu/DaftarMenu.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-action-blue-hover">
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;">restaurant_menu</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Menu</span>
+      </a>
+      <a href="#pesanan" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">receipt_long</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Pesanan</span>
+      </a>
+      <a href="#profil" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">person</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profil</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
