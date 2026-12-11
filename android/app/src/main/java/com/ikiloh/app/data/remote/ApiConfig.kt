@@ -5,7 +5,7 @@ import android.os.Build
 object ApiConfig {
 
     // ISI DENGAN IP LAPTOP-MU (khusus tes di HP asli). Cara cek: ipconfig -> IPv4 Address
-    private const val LAPTOP_IP = "192.168.1.10"
+    private const val LAPTOP_IP = "192.168.18.217"
 
     private fun isEmulator(): Boolean =
         Build.FINGERPRINT.startsWith("generic") ||
@@ -16,5 +16,5 @@ object ApiConfig {
 
     // Otomatis memilih alamat sesuai perangkat
     val BASE_URL: String
-        get() = if (isEmulator()) "http://10.0.2.2:3000/" else "http://$LAPTOP_IP:3000/"
+        get() = if (isEmulator()) "http://localhost:3000/" else "http://$LAPTOP_IP:3000/"
 }

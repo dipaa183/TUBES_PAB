@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
@@ -282,5 +283,26 @@ fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifi
 fun LoadingBox(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         CircularProgressIndicator(color = ActionBlue)
+    }
+}
+
+/** Kotak error merah di atas tombol (contoh: "Email atau password salah"). */
+@Composable
+fun ErrorBanner(message: String, modifier: Modifier = Modifier) {
+    androidx.compose.foundation.layout.Row(
+        modifier
+            .fillMaxWidth()
+            .background(ErrorContainer, InputShape)
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            androidx.compose.material.icons.Icons.Filled.ErrorOutline,
+            contentDescription = null,
+            tint = ErrorRed,
+            modifier = Modifier.size(20.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(message, color = OnErrorContainer, style = MaterialTheme.typography.labelMedium)
     }
 }
