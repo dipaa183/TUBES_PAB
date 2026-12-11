@@ -35,8 +35,13 @@ class AuthRepository(private val api: ApiService, val tokenStore: TokenStore) {
         tokenStore.clear()
     }
 
-    suspend fun updateProfile(name: String, phone: String?): Resource<User> =
-        safeApiCall { api.updateProfile(ProfileRequest(name, phone)) }
+    suspend fun updateProfile(name: String, phone: String?): Resource<User> {
+        val result = safeApiCall { api.updateProfile(ProfileRequest(name, phone)) }
+        if (result is Resource.Success) {
+            result.data?.let { tokenStore.saveName(it.name) }   // sinkronkan nama tersimpan di HP
+        }
+        return result
+    }
 
     suspend fun uploadPhoto(photo: MultipartBody.Part): Resource<User> =
         safeApiCall { api.uploadPhoto(photo) }

@@ -34,4 +34,7 @@ class TokenStore(private val context: Context) {
     suspend fun clear() {
         context.dataStore.edit { it.clear() }
     }
+    suspend fun saveName(name: String) {
+        context.dataStore.edit { it[Keys.NAME] = name }
+    }
 }
