@@ -100,7 +100,10 @@ fun CustomerShell(
                 )
             }
             composable(CustomerRoutes.ORDERS) {
-                OrdersScreen(onOpenOrder = { nav.navigate(CustomerRoutes.orderDetail(it)) })
+                OrdersScreen(
+                    onOpenOrder = { nav.navigate(CustomerRoutes.orderDetail(it)) },
+                    onBrowseMenu = { goTab(CustomerRoutes.MENU) },
+                )
             }
             composable(CustomerRoutes.PROFILE) {
                 ProfileScreen(
