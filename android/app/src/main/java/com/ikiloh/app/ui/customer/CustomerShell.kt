@@ -89,6 +89,7 @@ fun CustomerShell(
                     onOpenMenu = { nav.navigate(CustomerRoutes.menuDetail(it)) },
                     onOpenMenuTab = { goTab(CustomerRoutes.MENU) },
                     onOpenCart = { nav.navigate(CustomerRoutes.CART) },
+                    onOpenProfile = { goTab(CustomerRoutes.PROFILE) },
                 )
             }
             composable(CustomerRoutes.MENU) {

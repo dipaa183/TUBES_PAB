@@ -159,3 +159,9 @@ data class ReportData(
     val daily: List<DayStat>,
     @SerializedName("top_menus") val topMenus: List<TopMenu>,
 )
+
+/** Ambil data kalau sukses, null kalau gagal. */
+fun <T> Resource<T>.dataOrNull(): T? = if (this is Resource.Success) data else null
+
+/** Ambil pesan error kalau gagal, null kalau sukses. */
+fun Resource<*>.errorOrNull(): String? = if (this is Resource.Error) message else null
