@@ -15,7 +15,8 @@ object DateText {
         return try {
             val clean = raw.trim()
             val isUtc = clean.endsWith("Z")
-            val base = clean.removeSuffix("Z").replace(' ', 'T').substringBefore('.')
+            var base = clean.removeSuffix("Z").replace(' ', 'T').substringBefore('.')
+            if (base.length == 10) base += "T00:00:00"          // tanggal tanpa jam
             val f = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
             f.timeZone = if (isUtc) TimeZone.getTimeZone("UTC") else wib
             f.parse(base)
@@ -32,4 +33,11 @@ object DateText {
     fun date(raw: String?) = fmt(raw, "d MMM yyyy")
     fun dateTime(raw: String?) = fmt(raw, "d MMM yyyy, HH:mm")
     fun time(raw: String?) = fmt(raw, "HH:mm")
+
+    /** "Sen", "Sel", "Rab", ... */
+    fun dayShort(raw: String?) = fmt(raw, "EEE")
+
+    /** "Sabtu, 12 Desember 2026" */
+    fun todayLong(): String =
+        SimpleDateFormat("EEEE, d MMMM yyyy", id).apply { timeZone = wib }.format(Date())
 }
