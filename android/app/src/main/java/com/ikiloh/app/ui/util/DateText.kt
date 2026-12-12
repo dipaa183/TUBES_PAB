@@ -36,6 +36,8 @@ object DateText {
 
     /** "Sen", "Sel", "Rab", ... */
     fun dayShort(raw: String?) = fmt(raw, "EEE")
+    /** "9 Des" */
+    fun dayMonth(raw: String?) = fmt(raw, "d MMM")
 
     /** "Sabtu, 12 Desember 2026" */
     fun todayLong(): String =
